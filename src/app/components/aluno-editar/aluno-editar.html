@@ -1,0 +1,62 @@
+<div class="card-container">
+  <h2>Editar Aluno (RA: {{ raOriginal }})</h2>
+
+  <div *ngIf="carregando" class="alert info">Carregando dados do aluno...</div>
+  <div *ngIf="erro" class="alert error">{{ erro }}</div>
+  <div *ngIf="mensagem" class="alert" [ngClass]="{'success': isSucesso, 'error': !isSucesso}">
+    {{ mensagem }}
+  </div>
+
+  <form *ngIf="!carregando && !erro && aluno" (ngSubmit)="salvarAlteracoes()">
+    <div class="form-group">
+      <label>Nome do Aluno:</label>
+      <input
+        type="text"
+        [(ngModel)]="aluno.nome"
+        name="nomeAluno"
+        required
+        class="input-text"
+      >
+    </div>
+
+    <h3>Disciplinas</h3>
+    <div *ngIf="aluno.disciplinas?.length === 0" class="alert warning">
+      Este aluno não possui disciplinas cadastradas.
+    </div>
+
+    <div class="disciplina-box" *ngFor="let disc of aluno.disciplinas; let i = index">
+      <input
+        type="text"
+        [(ngModel)]="disc.codigo"
+        name="codigo{{i}}"
+        placeholder="Código"
+        class="input-text sm"
+        required
+      >
+      <input
+        type="text"
+        [(ngModel)]="disc.nome"
+        name="nome{{i}}"
+        placeholder="Nome da Disciplina"
+        class="input-text"
+        required
+      >
+      <input
+        type="text"
+        [(ngModel)]="disc.professor"
+        name="prof{{i}}"
+        placeholder="Professor"
+        class="input-text"
+        required
+      >
+      <button type="button" (click)="removerDisciplina(i)" class="btn-danger" title="Remover disciplina">X</button>
+    </div>
+
+    <button type="button" (click)="adicionarDisciplina()" class="btn-info">+ Adicionar Disciplina</button>
+
+    <div class="acoes-footer">
+      <button type="submit" class="btn-success">Salvar Alterações</button>
+      <button type="button" routerLink="/alunos" class="btn-secondary">Cancelar</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,26 @@
+<div class="card-container">
+  <h2>Disciplinas do Aluno (RA: {{ raAluno }})</h2>
+
+  <div *ngIf="carregando" class="alert info">Carregando disciplinas...</div>
+  <div *ngIf="erro" class="alert error">{{ erro }}</div>
+
+  <div *ngIf="!carregando && !erro">
+    <div class="grid-cards" *ngIf="disciplinas.length > 0">
+      <div class="card-disciplina" *ngFor="let disc of disciplinas">
+        <div class="card-header">
+          <span class="badge">{{ disc.codigo }}</span>
+        </div>
+        <h4>{{ disc.nome }}</h4>
+        <p class="prof">👨‍🏫 Professor: {{ disc.professor }}</p>
+      </div>
+    </div>
+
+    <div *ngIf="!carregando && !erro && disciplinas.length === 0" class="alert info">
+      Nenhuma disciplina cadastrada para este aluno.
+    </div>
+  </div>
+
+  <div class="acoes-footer">
+    <button [routerLink]="['/alunos', raAluno]" class="btn-secondary">Voltar aos Detalhes</button>
+  </div>
+</div>

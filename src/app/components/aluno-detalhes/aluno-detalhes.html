@@ -1,0 +1,24 @@
+<div class="card-container">
+  <h2>Detalhes do Aluno</h2>
+
+  <div *ngIf="carregando" class="alert info">Carregando detalhes do aluno...</div>
+  <div *ngIf="erro" class="alert error">{{ erro }}</div>
+
+  <div *ngIf="!carregando && !erro && aluno">
+    <div class="info-box">
+      <p><strong>RA:</strong> {{ aluno.ra }}</p>
+      <p><strong>Nome:</strong> {{ aluno.nome }}</p>
+      <p><strong>Qtd. de Disciplinas:</strong> {{ aluno.disciplinas?.length || 0 }}</p>
+    </div>
+    
+    <h3>Resumo das Disciplinas</h3>
+    <ul class="lista-simples">
+      <li *ngFor="let disc of aluno.disciplinas">{{ disc.nome }}</li>
+    </ul>
+
+    <div class="acoes-footer">
+      <button [routerLink]="['/alunos', aluno.ra, 'disciplinas']" class="btn-primary">Ver Grade Completa</button>
+      <button routerLink="/alunos" class="btn-secondary">Voltar para Lista</button>
+    </div>
+  </div>
+</div>
